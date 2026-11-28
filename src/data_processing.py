@@ -1,41 +1,60 @@
 import pandas as pd
 
-df=pd.read_csv("data/winequality-data.csv")
-print("\nDataset (First 5 rows):")
-print(df.head())
+def load_data():
+    df=pd.read_csv("data/winequality-data.csv")
+    print("\nDataset (First 5 rows):")
+    print(df.head())
 
-print("\nShape (Number of observations and columns):")
-print(df.shape)
+    print("\nShape (Number of observations and columns):")
+    print(df.shape)
 
-print("\nColumn information:")
-df.info()
+    print("\nColumn information:")
+    df.info() 
 
-print("\nDescriptive statistics:")
-print(df.describe())
+    print("\nDescriptive statistics:")
+    print(df.describe())
 
-print("\nMissing values in each column:")
-print(df.isnull().sum())
-print("\nTotal missing values:")
-print(df.isnull().sum().sum())
+    return df
 
-print("\nNumber of dublicate rows:")
-print(df.duplicated().sum())
+def clean_duplicateNA(df):
+    print("\nMissing values in each column:")
+    print(df.isnull().sum())
+    print("\nTotal missing values:")
+    print(df.isnull().sum().sum())
 
-print("\nData types:")
-print(df.dtypes)
+    print("\nNumber of dublicate rows:")
+    print(df.duplicated().sum())
 
-df=df.dropna()
-df=df.drop_duplicates()
+    print("\nData types:")
+    print(df.dtypes)
 
-print("\nAre all IDs unique?")
-print(df["id"].is_unique)
+    df=df.dropna()
+    df=df.drop_duplicates()
 
-columns_to_check=["fixed.acidity","volatile.acidity","citric.acid","residual.sugar","chlorides","free.sulfur.dioxide","total.sulfur.dioxide","density","pH","sulphates","alcohol"]
-print("\nNegative values in each parameter:")
-print((df[columns_to_check]<0).sum())
+    return df
 
-print("\nQuality range:")
-print("Minimum:")
-print(df["quality"].min())
-print("Maximum:")
-print(df["quality"].max())
+def check_ids(df):
+    print("\nAre all IDs unique?")
+    print(df["id"].is_unique)
+    return df["id"].is_unique 
+
+def check_negative(df):
+    columns_to_check=["fixed.acidity","volatile.acidity","citric.acid","residual.sugar","chlorides","free.sulfur.dioxide","total.sulfur.dioxide","density","pH","sulphates","alcohol"]
+    print("\nNegative values in each parameter:")
+    print((df[columns_to_check]<0).sum())
+    for i in columns_to_check:
+        if (df[i]<0).any():
+            return 0
+    return 1
+
+def check_qualityRange(df):
+    print("\nQuality range:")
+    print("Minimum:")
+    print(df["quality"].min())
+    print("Maximum:")
+    print(df["quality"].max()) 
+
+    if (df["quality"].min()>=0 and df["quality"].max()<=10):
+        return 1
+    else:
+        return 0

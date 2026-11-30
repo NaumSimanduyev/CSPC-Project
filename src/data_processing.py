@@ -29,7 +29,7 @@ def clean_duplicateNA(df):
     print(df.dtypes)
 
     df=df.dropna()
-    df=df.drop_duplicates()
+    df=df.drop_duplicates(subset=[c for c in df.columns if c!="id"]) 
 
     return df
 
@@ -58,3 +58,9 @@ def check_qualityRange(df):
         return 1
     else:
         return 0
+
+DATA_PATH = "data/winequality-data.csv"
+
+def prepare_data(path=DATA_PATH):
+    df = clean_duplicateNA(pd.read_csv(path))
+    return df.drop(columns="id").reset_index(drop=True)

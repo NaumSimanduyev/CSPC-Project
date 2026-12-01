@@ -115,6 +115,7 @@ dependencies:
   - qtwebsockets=6.7.3=h7934f7d_1
   - readline=8.3=hc2a1206_0
   - scipy=1.18.1=py312h3d0cd3c_1
+  - scikit-learn
   - setuptools=84.2.1=py312h06a4308_0
   - sip=6.10.0=py312h6a678d5_0
   - snakemake

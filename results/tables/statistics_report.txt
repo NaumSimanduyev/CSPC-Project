@@ -1,0 +1,68 @@
+WINE QUALITY: STATISTICS
+
+
+1. Normality (Shapiro-Wilk, H0: data is normal)
+                          W         p     verdict
+variable                                         
+fixed.acidity        0.9725 1.032e-24  NOT normal
+volatile.acidity      0.904 1.986e-41  NOT normal
+citric.acid          0.9146 1.152e-39  NOT normal
+residual.sugar       0.8665 1.365e-46  NOT normal
+chlorides            0.5957 2.981e-66  NOT normal
+free.sulfur.dioxide  0.9296 7.458e-37  NOT normal
+total.sulfur.dioxide 0.9844 1.373e-18  NOT normal
+density              0.9411 2.364e-34  NOT normal
+pH                   0.9874 1.554e-16  NOT normal
+sulphates             0.955 9.125e-31  NOT normal
+alcohol              0.9597 2.459e-29  NOT normal
+quality              0.8922 3.331e-43  NOT normal
+
+2. Pearson correlation with quality
+                             r          p
+feature                                  
+alcohol                 0.4702 4.385e-181
+density                -0.3369  2.496e-88
+chlorides              -0.2249  4.467e-39
+volatile.acidity       -0.1866  3.273e-27
+total.sulfur.dioxide   -0.1848   1.02e-26
+fixed.acidity          -0.1191  6.697e-12
+residual.sugar         -0.1152  3.198e-11
+pH                      0.1136  6.093e-11
+sulphates              0.04701   0.006929
+citric.acid           0.002964     0.8649
+free.sulfur.dioxide  0.0001876     0.9914
+
+3. Low (quality<=5, n=1127) vs good (quality>=6, n=2171); test chosen by Shapiro-Wilk
+                      mean_low    se_low  mean_high   se_high      diff          test          p           decision
+feature                                                                                                            
+alcohol                   9.89   0.02649      10.94   0.02638     1.049  Mann-Whitney 7.166e-123          reject H0
+density                  0.995 7.585e-05     0.9932 6.376e-05 -0.001813  Mann-Whitney   1.47e-74          reject H0
+chlorides              0.05139 0.0008035    0.04245 0.0003859 -0.008939  Mann-Whitney  5.302e-55          reject H0
+volatile.acidity        0.3106    0.0034     0.2635  0.001974  -0.04708  Mann-Whitney  1.024e-36          reject H0
+total.sulfur.dioxide     148.1     1.446      131.8    0.8463    -16.26  Mann-Whitney  3.615e-26          reject H0
+pH                       3.173  0.004363      3.205  0.003246   0.03147  Mann-Whitney   8.93e-10          reject H0
+residual.sugar           6.776    0.1547       5.64    0.1023    -1.136  Mann-Whitney  1.495e-06          reject H0
+fixed.acidity            6.959    0.0269      6.787   0.01779   -0.1721  Mann-Whitney  5.588e-06          reject H0
+sulphates               0.4822  0.003016     0.4943  0.002554    0.0121  Mann-Whitney     0.0349          reject H0
+citric.acid             0.3323  0.004257     0.3341  0.002383  0.001837  Mann-Whitney     0.1861  fail to reject H0
+free.sulfur.dioxide      35.26    0.6206      34.93    0.3245   -0.3225  Mann-Whitney     0.4148  fail to reject H0
+
+4. Confounder check: r with quality overall vs inside a narrow band (alcohol from 10.00 to 10.80, n=814)
+                         r_all     p_all   r_band    p_band
+feature                                                    
+density                -0.3369 2.496e-88 -0.04135    0.2386
+chlorides              -0.2249 4.467e-39 -0.05912   0.09188
+volatile.acidity       -0.1866 3.273e-27  -0.3263 1.193e-21
+total.sulfur.dioxide   -0.1848  1.02e-26 -0.02051     0.559
+fixed.acidity          -0.1191 6.697e-12 -0.09304  0.007901
+residual.sugar         -0.1152 3.198e-11  0.03262    0.3526
+pH                      0.1136 6.093e-11   0.1276 0.0002636
+sulphates              0.04701  0.006929  0.09033  0.009926
+citric.acid           0.002964    0.8649  0.05344    0.1277
+free.sulfur.dioxide  0.0001876    0.9914   0.1022  0.003512
+
+5. Entropy of quality scores
+                   entropy_bits
+all wines                 1.879
+alcohol <= median         1.595
+alcohol > median          1.883

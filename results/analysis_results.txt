@@ -1,0 +1,87 @@
+MAIN ANALYSIS RESULTS
+
+Number of observations: 3298
+
+1. Average values
+Average quality: 5.858
+Average alcohol: 10.581
+
+2. Descriptive statistics
+                            mean     median        std      min        max
+fixed.acidity           6.845649    6.80000   0.858693  3.80000   14.20000
+volatile.acidity        0.279618    0.26000   0.102554  0.08000    1.10000
+citric.acid             0.333472    0.32000   0.122837  0.00000    1.66000
+residual.sugar          6.028639    4.80000   4.944521  0.60000   65.80000
+chlorides               0.045503    0.04200   0.021892  0.00900    0.34600
+free.sulfur.dioxide    35.045027   33.00000  17.283099  3.00000  289.00000
+total.sulfur.dioxide  137.357641  133.00000  43.449481  9.00000  440.00000
+density                 0.993837    0.99352   0.002960  0.98711    1.03898
+pH                      3.193999    3.18000   0.150339  2.74000    3.80000
+sulphates               0.490139    0.48000   0.113374  0.22000    1.08000
+alcohol                10.581276   10.40000   1.229881  8.00000   14.20000
+quality                 5.858096    6.00000   0.895442  3.00000    9.00000
+
+3. Number of wines for each quality score
+quality
+3      17
+4     126
+5     984
+6    1472
+7     584
+8     110
+9       5
+
+4. Correlation of each feature with quality
+                       pearson  spearman
+alcohol               0.470201  0.480592
+density              -0.336882 -0.385763
+chlorides            -0.224870 -0.334482
+volatile.acidity     -0.186558 -0.181677
+total.sulfur.dioxide -0.184780 -0.206370
+fixed.acidity        -0.119142 -0.091137
+residual.sugar       -0.115231 -0.095414
+pH                    0.113580  0.127668
+sulphates             0.047011  0.030844
+citric.acid           0.002964  0.023730
+free.sulfur.dioxide   0.000188  0.019065
+
+5. Strongly correlated pairs of features
+residual.sugar and density: 0.827
+density and alcohol: -0.762
+free.sulfur.dioxide and total.sulfur.dioxide: 0.627
+total.sulfur.dioxide and density: 0.539
+
+6. Average values by quality group
+              fixed.acidity  volatile.acidity  citric.acid  residual.sugar  chlorides  free.sulfur.dioxide  total.sulfur.dioxide   density        pH  sulphates    alcohol  count
+quality                                                                                                                                                                          
+low (<=4)          7.193007          0.376014     0.314126        4.640909   0.051140            26.402098            127.937063  0.994261  3.184476   0.479580  10.191259    143
+medium (5-6)       6.865350          0.277001     0.336091        6.482553   0.047543            35.847923            142.247353  0.994328  3.185888   0.488510  10.316102   2456
+high (>=7)         6.705365          0.269092     0.328226        4.717668   0.037180            33.992132            122.104435  0.992023  3.224449   0.498026  11.592775    699
+
+7. Number of outliers in each column
+fixed.acidity            86
+volatile.acidity        101
+citric.acid             186
+residual.sugar           12
+chlorides               139
+free.sulfur.dioxide      31
+total.sulfur.dioxide     12
+density                   5
+pH                       35
+sulphates                82
+alcohol                   0
+quality                 132
+
+8. Multiple regression (standardized coefficients)
+density                -0.397008
+residual.sugar          0.356625
+alcohol                 0.278404
+volatile.acidity       -0.174013
+pH                      0.112626
+free.sulfur.dioxide     0.072005
+sulphates               0.064945
+fixed.acidity           0.045054
+citric.acid             0.023075
+total.sulfur.dioxide   -0.016250
+chlorides              -0.013414
+R-squared: 0.3045

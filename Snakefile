@@ -28,7 +28,7 @@ rule analysis:
 rule statistics:
     input:
         "data/winequality-data.csv",
-        "src/statistics.py",
+        "src/stats_analysis.py",
         "src/data_processing.py",
         "src/visualization.py"
     output:
@@ -48,4 +48,4 @@ rule statistics:
             "results/figures/01_histograms.png"
         ]
     shell:
-        "python src/statistics.py"
+        "python src/stats_analysis.py"

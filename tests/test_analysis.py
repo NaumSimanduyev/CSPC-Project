@@ -2,9 +2,12 @@ import pandas as pd
 import pytest 
 import sys
 import os
+import shutil
 
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
-from analysis import calculate_means, calculate_descriptive,quality_distribution, correlation_all_features,correlated_feature_pairs, group_means_by_quality,count_outliers,multiple_regression,save_results
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from analysis import calculate_means, calculate_descriptive,quality_distribution, correlation_all_features,correlated_feature_pairs, group_means_by_quality,count_outliers,multiple_regression,save_results, main
+from data_processing import prepare_data
 
 @pytest.fixture
 def sample_data():
@@ -28,8 +31,8 @@ def sample_data():
 def test_calculate_means(sample_data):
     means=calculate_means(sample_data)
     assert len(means)==2
-    assert means[0]==sample_data["quality"].mean()
-    assert means[1]==sample_data["alcohol"].mean() 
+    assert means[0]==pytest.approx(sample_data["quality"].mean())
+    assert means[1]==pytest.approx(sample_data["alcohol"].mean())
 
 def test_calculate_descriptive(sample_data):
     result=calculate_descriptive(sample_data)
@@ -82,7 +85,8 @@ def test_multiple_regression(sample_data):
     assert isinstance(result[0], pd.Series)
     assert isinstance(result[1], float) 
 
-def test_save_results(sample_data):
+def test_save_results(sample_data, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)  # never touch the real results folder
     clean_data=sample_data.dropna()
     means=calculate_means(clean_data)
     coefficients,r_squared=multiple_regression(clean_data)
@@ -102,3 +106,11 @@ def test_save_results(sample_data):
 
     save_results(clean_data,dict_results)
     assert os.path.exists("results/analysis_results.txt")
+
+def test_main_writes_report_without_duplicates(tmp_path, monkeypatch):
+    (tmp_path / "data").mkdir()
+    shutil.copy(os.path.join(ROOT, "data", "winequality-data.csv"), tmp_path / "data")
+    monkeypatch.chdir(tmp_path)
+    main()
+    report = (tmp_path / "results" / "analysis_results.txt").read_text(encoding="utf-8")
+    assert f"Number of observations: {len(prepare_data())}\n" in report

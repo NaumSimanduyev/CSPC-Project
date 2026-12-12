@@ -2,6 +2,8 @@ import os
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import StandardScaler
+from data_processing import prepare_data
 
 def calculate_means(df):
     mean_quality = df["quality"].mean()
@@ -92,7 +94,7 @@ def count_outliers(df):
 
 def multiple_regression(df):
     features = [c for c in df.columns if c not in ("quality", "id")]
-    X = df[features]
+    X = StandardScaler().fit_transform(df[features])
     y = df["quality"]
     model = LinearRegression()
     model.fit(X, y)
@@ -100,7 +102,7 @@ def multiple_regression(df):
     coefficients = coefficients.sort_values(key=abs, ascending=False)
     r_squared = model.score(X, y)
 
-    print("\nMultiple regression:")
+    print("\nMultiple regression (standardized coefficients):")
     print(coefficients)
     print(f"R-squared: {r_squared:.4f}")
     return coefficients, r_squared
@@ -138,8 +140,30 @@ def save_results(df, results):
         f.write("7. Number of outliers in each column\n")
         f.write(results["outliers"].to_string() + "\n\n")
 
-        f.write("8. Multiple regression\n")
+        f.write("8. Multiple regression (standardized coefficients)\n")
         f.write(results["coefficients"].to_string() + "\n")
         f.write(f"R-squared: {results['r_squared']:.4f}\n")
         
     print("\nResults saved to 'results/analysis_results.txt'")
+
+
+def main():
+    df = prepare_data()
+    mean_quality, mean_alcohol = calculate_means(df)
+    coefficients, r_squared = multiple_regression(df)
+    save_results(df, {
+        "mean_quality": mean_quality,
+        "mean_alcohol": mean_alcohol,
+        "descriptive": calculate_descriptive(df),
+        "distribution": quality_distribution(df),
+        "correlations": correlation_all_features(df),
+        "pairs": correlated_feature_pairs(df),
+        "group_means": group_means_by_quality(df),
+        "outliers": count_outliers(df),
+        "coefficients": coefficients,
+        "r_squared": r_squared,
+    })
+
+
+if __name__ == "__main__":
+    main()

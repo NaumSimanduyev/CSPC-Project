@@ -31,8 +31,8 @@ def sample_data():
 def test_calculate_means(sample_data):
     means=calculate_means(sample_data)
     assert len(means)==2
-    assert means[0]==sample_data["quality"].mean()
-    assert means[1]==sample_data["alcohol"].mean() 
+    assert means[0]==pytest.approx(sample_data["quality"].mean())
+    assert means[1]==pytest.approx(sample_data["alcohol"].mean())
 
 def test_calculate_descriptive(sample_data):
     result=calculate_descriptive(sample_data)

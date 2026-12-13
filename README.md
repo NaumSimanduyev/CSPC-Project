@@ -63,7 +63,7 @@ Run all commands from the repository root.
 
 ```bash
 conda env create -f environment.yml
-conda activate CSPC_PJ
+conda activate cspc_pj
 snakemake -c1 --forceall  
 python -m pytest        
 ```
@@ -101,6 +101,17 @@ python -m pytest
 * We run 11 tests at the 0.05 level, so one or two significant results can appear by chance; the borderline one is sulphates (p = 0.035).
 * Several features are strongly correlated (for example density and alcohol), so individual regression coefficients are unstable.
 * R² is measured on the same data used to fit the model.
+
+## Contribution Table
+
+| Author | Role | Contributions
+|---|---|---|
+| Narmin Gasimova | Project Coordinator & Dataset Curator. | Analysed data (including data types and handling of missing data). Collaboratively developed the research topic. Set up and divided up work to support research. Developed data preprocessing. Processed data. Conducted preliminary analysis.
+| Aylin Batiyeva | Literature Review. | Performed a detailed literature review, wrote ‘References’, and gave reasons to support our selected research approach. Also helped to check the science behind our findings. Created a LaTeX list of references.
+| Naum Simanduyev | Main Data Analysis. | Carried out statistical analysis and hypothesis testing (where applicable); created all plots, figures, and result tables; interpreted the visualizations.
+| Timofey Yarkovoy | Statistics & Visualization. | Developed the core Python analysis code; applied appropriate analytical methods from the course; executed all required computations; archived the numerical results.
+| Zahra Ahmadzada | Reproducibility & Testing. | Set up the project environment (environment.yml / requirements.txt); created the Snakefile; integrated individual scripts into a unified pipeline; wrote pytest tests; verified that the project runs cleanly from a fresh GitHub checkout.
+| Javid Asadov | Scientific Paper & Integration. | Designed the LaTeX paper structure; assembled Introduction, Methodology, Results, and Conclusions from team materials; ensured compliance with the 5-6 page limit; prepared the contribution table; jointly reviewed the README; performed final checks of the ZIP archive and overall formatting.
 
 ## Data Source
 
